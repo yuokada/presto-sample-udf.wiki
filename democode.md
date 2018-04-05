@@ -38,15 +38,6 @@ public class Demo
 
         }
         List<Token> tokens = tokenizer.tokenize(input);
-//        tokens
-//                .stream()
-//                .map(e -> e.getSurface() + " " + e.getAllFeatures())
-//                .forEach(System.out::println);
-//        tokens
-//                .stream()
-////                .map(e -> e.getAllFeatures() + " : " + e.getAllFeaturesArray()[0])
-//                .map(e -> e.getPartOfSpeechLevel1() + " : " + e.getBaseForm() + " : " + e.getSurface())
-//                .forEach(System.out::println);
 
         List<String> PartOfSpeeches = Arrays.asList("助詞", "助動詞", "助動詞", "記号");
         Predicate<Token> partFilter = x -> !(PartOfSpeeches.contains(x.getPartOfSpeechLevel1()));
@@ -67,5 +58,4 @@ public class Demo
                 .forEach(System.out::println);
     }
 }
-
 ```
