@@ -101,3 +101,18 @@ getAllFeatures?、getAllFeaturesArray?
 "scalar","true","replaces substrings matching a regular expression using a lambda function"
 ```
 https://github.com/prestodb/presto/blob/master/presto-main/src/main/java/com/facebook/presto/operator/scalar/Re2JRegexpReplaceLambdaFunction.java
+
+### 調査結果
+
+ARRAYの記法が間違えてた。 なんとなく予想で書いたコードはダメだね。
+```
+presto> select kuromoji_tokenize('一風堂のラーメンが食べたい。', 'normal', ARRAY['一風堂,一風堂,イップウドウ,名詞', '一蘭,一蘭,イチラン,名詞'] );
+                    _col0
+----------------------------------------------
+ [一風, 堂, の, ラーメン, が, 食べ, たい, 。]
+(1 row)
+
+Query 20180412_015840_00005_65gdd, FINISHED, 1 node
+Splits: 17 total, 17 done (100.00%)
+0:00 [0 rows, 0B] [0 rows/s, 0B/s]
+```
