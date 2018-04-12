@@ -96,14 +96,8 @@ getAllFeatures?、getAllFeaturesArray?
 `array(varchar(x))` を引数に取るのに苦戦中。 パット見は出来てる気がするがテストが通らない。  
 同じような引数をとる関数のコードを閲覧中。  
 
-https://github.com/prestodb/presto/blob/f10dfb4f6f8ea73985885c95ef3e1d2906ed9122/presto-main/src/main/java/com/facebook/presto/operator/scalar/StringFunctions.java#L314-
-
 ```
-    @ScalarFunction
-    @LiteralParameters({"x", "y"})
-    @SqlType("array(varchar(x))")
-    public static Block split(@SqlType("varchar(x)") Slice string, @SqlType("varchar(y)") Slice delimiter)
-    {
-        return split(string, delimiter, string.length() + 1);
-    }
+"regexp_replace","varchar","varchar, JoniRegExp, function(array(varchar),varchar(x))",
+"scalar","true","replaces substrings matching a regular expression using a lambda function"
 ```
+https://github.com/prestodb/presto/blob/master/presto-main/src/main/java/com/facebook/presto/operator/scalar/Re2JRegexpReplaceLambdaFunction.java
