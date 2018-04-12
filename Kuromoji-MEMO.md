@@ -88,3 +88,22 @@ getAllFeatures?、getAllFeaturesArray?
 ```
 - http://www.hiihah.info/index.php?Java%EF%BC%9Akuromoji%E3%82%92%E4%BD%BF%E3%81%A3%E3%81%A6%E5%BD%A2%E6%85%8B%E7%B4%A0%E8%A7%A3%E6%9E%90%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B
 - https://qiita.com/yamamotoshu1127/items/ae081c8fa1c9b2804f83
+
+---------
+
+## 辞書サポート
+
+`array(varchar(x))` を引数に取るのに苦戦中。 パット見は出来てる気がするがテストが通らない。  
+同じような引数をとる関数のコードを閲覧中。  
+
+https://github.com/prestodb/presto/blob/f10dfb4f6f8ea73985885c95ef3e1d2906ed9122/presto-main/src/main/java/com/facebook/presto/operator/scalar/StringFunctions.java#L314-
+
+```
+    @ScalarFunction
+    @LiteralParameters({"x", "y"})
+    @SqlType("array(varchar(x))")
+    public static Block split(@SqlType("varchar(x)") Slice string, @SqlType("varchar(y)") Slice delimiter)
+    {
+        return split(string, delimiter, string.length() + 1);
+    }
+```
