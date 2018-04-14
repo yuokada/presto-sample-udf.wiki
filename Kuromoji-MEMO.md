@@ -116,3 +116,5 @@ Query 20180412_015840_00005_65gdd, FINISHED, 1 node
 Splits: 17 total, 17 done (100.00%)
 0:00 [0 rows, 0B] [0 rows/s, 0B/s]
 ```
+
+[【Effective Java】項目９：equals をオーバーライドする時は、常に hashCode をオーバーライドする - The King's Museum](http://www.thekingsmuseum.info/entry/2015/08/28/000748 "【Effective Java】項目９：equals をオーバーライドする時は、常に hashCode をオーバーライドする - The King's Museum")
