@@ -117,4 +117,5 @@ Splits: 17 total, 17 done (100.00%)
 0:00 [0 rows, 0B] [0 rows/s, 0B/s]
 ```
 
-[【Effective Java】項目９：equals をオーバーライドする時は、常に hashCode をオーバーライドする - The King's Museum](http://www.thekingsmuseum.info/entry/2015/08/28/000748 "【Effective Java】項目９：equals をオーバーライドする時は、常に hashCode をオーバーライドする - The King's Museum")
+- [【Effective Java】項目９：equals をオーバーライドする時は、常に hashCode をオーバーライドする - The King's Museum](http://www.thekingsmuseum.info/entry/2015/08/28/000748 "【Effective Java】項目９：equals をオーバーライドする時は、常に hashCode をオーバーライドする - The King's Museum")
+- [JAVA hashCode()のオーバーライド - Qiita](https://qiita.com/icelandnono/items/bdcd7eecd19ddcd0fc86 "JAVA hashCode()のオーバーライド - Qiita")
