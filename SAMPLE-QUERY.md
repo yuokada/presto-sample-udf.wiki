@@ -46,3 +46,13 @@ Splits: 17 total, 17 done (100.00%)
 0:00 [0 rows, 0B] [0 rows/s, 0B/s]
 
 ```
+
+```
+WITH X AS ( 
+  SELECT CAST( REPLACE(CAST(date_add('DAY', x, date '2018-01-01') AS VARCHAR), '-') AS BIGINT) AS c1 FROM UNNEST("sequence"(0, 36, 1)) "T1" (x) 
+),
+Y AS (
+  SELECT ss.ymd, COUNT(*) AS count FROM ss JOIN X ON X.c1 = ss.ymd GROUP BY ss.ymd
+)
+  SELECT * FROM Y;
+```
